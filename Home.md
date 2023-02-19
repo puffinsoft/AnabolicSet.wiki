@@ -23,9 +23,9 @@ Unlike the native Set, AnabolicSet uses a serializer based approach similar to J
 For instance, if you wanted to have unique items based on their `id` property:
 
 ```javascript
-const set = new AnabolicSet(items, (obj) => obj.id) // <-- synthesizer function
+const set = new AnabolicSet(items, (obj) => obj.id) // <-- serializer function
 ```
-Under the hood, AnabolicSet will maintain uniqueness based on the returned value of the synthesizer function.
+Under the hood, AnabolicSet will maintain uniqueness based on the returned value of the serializer function.
 
 ## Methods
 
