@@ -30,6 +30,7 @@ Under the hood, AnabolicSet will maintain uniqueness based on the returned value
 ## Methods
 
 - [all default `Set` methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set#instance_methods) (except `values()`, replaced with `getValues()`)
+- `addAll(...values)` - adds multiple rest parameters
 - `getValues()` - returns an array of values in AnabolicSet
 - `setValues(values)` - overwrite values with new values
 - `setSerializer(serializer)` - set the new serializer function (**will not reserialize values**)
