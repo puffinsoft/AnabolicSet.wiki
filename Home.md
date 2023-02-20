@@ -47,7 +47,7 @@ set1.isSubsetOf(set2) // false
 ## Methods
 
 - [all default `Set` methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set#instance_methods) (except `values()`, replaced with `getValues()`)
-- `constructor(values, serializer, options)` - set the initial values in set, serializer & options
+#### - `constructor(values, serializer, options)` - set the initial values in set, serializer & options
 
 ```javascript
 const set = new AnabolicSet([1, 2, 3])
@@ -57,34 +57,34 @@ const set2 = new AnabolicSet([{ id: 1 }, { id: 2 }, { id: 2 }], (obj) => obj.id)
 set2.getValues() // [{ id: 1 }, { id: 2 }]
 ```
 
-- `addAll(...values)` -  adds multiple rest parameters
+#### - `addAll(...values)` -  adds multiple rest parameters
 
 ```javascript
 set.addAll(1, 2, 3)
 set.addAll(...[1, 2, 3])
 ```
 
-- `getValues()` - `Array` - returns an array of values in AnabolicSet
+#### - `getValues()` - `Array` - returns an array of values in AnabolicSet
 
 ```javascript
 set.getValues() // [1, 2, 3]
 ```
 
-- `setValues(values)` - overwrite values with new values
+#### - `setValues(values)` - overwrite values with new values
 
 ```javascript
 set.setValues([4, 5, 6]) // [4, 5, 6]
 set.setValues(2) // [2]
 ```
 
-- `setSerializer(serializer)` - set the new serializer function (**will not reserialize values**)
+#### - `setSerializer(serializer)` - set the new serializer function (**will not reserialize values**)
 
 ```javascript
 set.setSerializer((obj) => obj.id)
 set.addAll({ id: 1 }, { id: 2 }, { id: 2 }) // [{ id: 1 }, { id: 2 }]
 ```
 
-- `union(set)` - `AnabolicSet` - gets the [union](https://en.wikipedia.org/wiki/Union_(set_theory)) of two sets
+#### - `union(set)` - `AnabolicSet` - gets the [union](https://en.wikipedia.org/wiki/Union_(set_theory)) of two sets
 
 ```javascript
 const set = new AnabolicSet([1, 2, 3])
@@ -92,19 +92,19 @@ const set2 = new AnabolicSet([3, 4, 5])
 set.union(set2) // AnabolicSet [1, 2, 3, 4, 5]
 ```
 
-- `intersect(set)` - `Array` - gets the [intersection](https://en.wikipedia.org/wiki/Intersection_(set_theory)) of two sets
+#### - `intersect(set)` - `Array` - gets the [intersection](https://en.wikipedia.org/wiki/Intersection_(set_theory)) of two sets
 
 ```javascript
 set.intersect(set2) // [3]
 ```
 
-- `complement(set)` - `Array` - gets the [complement](https://en.wikipedia.org/wiki/Complement_(set_theory)) of two sets
+#### - `complement(set)` - `Array` - gets the [complement](https://en.wikipedia.org/wiki/Complement_(set_theory)) of two sets
 
 ```javascript
 set.complement(set2) // [1, 2]
 ```
 
-- `isSubsetOf(set)` - `boolean` - checks if current set is a [subset](https://en.wikipedia.org/wiki/Subset) of parameter
+#### - `isSubsetOf(set)` - `boolean` - checks if current set is a [subset](https://en.wikipedia.org/wiki/Subset) of parameter
 
 ```javascript
 const set = new AnabolicSet([1, 2, 3, 4, 5])
@@ -112,7 +112,7 @@ const set2 = new AnabolicSet([4, 3, 2])
 set2.isSubsetOf(set) // true
 ```
 
-- `isSupersetOf(set)` - `boolean` -  checks if current set is a superset of parameter
+#### - `isSupersetOf(set)` - `boolean` -  checks if current set is a superset of parameter
 
 ```javascript
 set.isSupersetOf(set2) // true
