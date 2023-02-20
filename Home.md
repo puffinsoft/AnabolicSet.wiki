@@ -1,10 +1,8 @@
 ## Import
 
 **npm**:
-```
-npm i anabolicset
-```
 ```javascript
+$ npm i anabolicset
 import { AnabolicSet } from 'anabolicset/src/anabolicset'
 ```
 
@@ -12,30 +10,110 @@ import { AnabolicSet } from 'anabolicset/src/anabolicset'
 ```html
 <script src="https://cdn.jsdelivr.net/gh/ColonelParrot/AnabolicSet@latest/src/anabolicset.min.js"></script>
 ```
-```javascript
-const set = new AnabolicSet()
-```
 
-## Why is AnabolicSet different?
+## Snippets
 
-Unlike the native Set, AnabolicSet uses a serializer based approach similar to Java's `HashSet` and `hashCode`. This not only allows it to be extremely performant, but also allows custom comparison functionality.
-
-For instance, if you wanted to have unique items based on their `id` property:
+### Basic Example
 
 ```javascript
-const set = new AnabolicSet(items, (obj) => obj.id) // <-- serializer function
+const set = new AnabolicSet([1, 2, 3])
+set.add(3)
+set.add(4)
+set.getValues() // [1, 2, 3, 4]
 ```
-Under the hood, AnabolicSet will maintain uniqueness based on the returned value of the serializer function.
+### Serializer
+
+```javascript
+const set = new AnabolicSet([], (obj) => obj.id)
+set.addAll({ id: 1 }, { id: 2 }, { id: 2 })
+set.getValues() // [{ id: 1 }, { id: 2 }]
+```
+**Note**: when adding objects, a serializer is required
+
+### `union`, `intersect`, `complement`...
+
+```javascript
+const set1 = new AnabolicSet([1, 2, 3, 4, 5])
+const set2 = new AnabolicSet([1, 2, 6])
+
+set1.union(set2).getValues() // [1, 2, 3, 4, 5, 6]
+set1.intersect(set2) // [1, 2]
+set1.complement(set2) // [3, 4, 5]
+set1.isSubsetOf(set2) // false
+```
+
+### 
 
 ## Methods
 
 - [all default `Set` methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set#instance_methods) (except `values()`, replaced with `getValues()`)
-- `addAll(...values)` - adds multiple rest parameters
-- `getValues()` - returns an array of values in AnabolicSet
+- `constructor(values, serializer, options)` - set the initial values in set, serializer & options
+
+```javascript
+const set = new AnabolicSet([1, 2, 3])
+set.getValues() // [1, 2, 3]
+
+const set2 = new AnabolicSet([{ id: 1 }, { id: 2 }, { id: 2 }], (obj) => obj.id)
+set2.getValues() // [{ id: 1 }, { id: 2 }]
+```
+
+- `addAll(...values)` -  adds multiple rest parameters
+
+```javascript
+set.addAll(1, 2, 3)
+set.addAll(...[1, 2, 3])
+```
+
+- `getValues()` - `Array` - returns an array of values in AnabolicSet
+
+```javascript
+set.getValues() // [1, 2, 3]
+```
+
 - `setValues(values)` - overwrite values with new values
+
+```javascript
+set.setValues([4, 5, 6]) // [4, 5, 6]
+set.setValues(2) // [2]
+```
+
 - `setSerializer(serializer)` - set the new serializer function (**will not reserialize values**)
-- `union(set, conflictHandler)` - gets the union of two sets. If there is a conflict (arising from differing serializers), `conflictHandler` will be called
-- `intersect(set)` - gets the intersection of two sets
-- `complement(set)` - gets the complement of two sets
-- `isSubsetOf(set)` - checks if current set is a subset of parameter
-- `isSupersetOf(set)` - checks if current set is a superset of parameter
+
+```javascript
+set.setSerializer((obj) => obj.id)
+set.addAll({ id: 1 }, { id: 2 }, { id: 2 }) // [{ id: 1 }, { id: 2 }]
+```
+
+- `union(set)` - `AnabolicSet` - gets the [union](https://en.wikipedia.org/wiki/Union_(set_theory)) of two sets
+
+```javascript
+const set = new AnabolicSet([1, 2, 3])
+const set2 = new AnabolicSet([3, 4, 5])
+set.union(set2) // AnabolicSet [1, 2, 3, 4, 5]
+```
+
+- `intersect(set)` - `Array` - gets the [intersection](https://en.wikipedia.org/wiki/Intersection_(set_theory)) of two sets
+
+```javascript
+set.intersect(set2) // [3]
+```
+
+- `complement(set)` - `Array` - gets the [complement](https://en.wikipedia.org/wiki/Complement_(set_theory)) of two sets
+
+```javascript
+set.complement(set2) // [1, 2]
+```
+
+- `isSubsetOf(set)` - `boolean` - checks if current set is a [subset](https://en.wikipedia.org/wiki/Subset) of parameter
+
+```javascript
+const set = new AnabolicSet([1, 2, 3, 4, 5])
+const set2 = new AnabolicSet([4, 3, 2])
+set2.isSubsetOf(set) // true
+```
+
+- `isSupersetOf(set)` - `boolean` -  checks if current set is a superset of parameter
+
+```javascript
+set.isSupersetOf(set2) // true
+```
