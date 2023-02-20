@@ -19,14 +19,14 @@ import { AnabolicSet } from 'anabolicset/src/anabolicset'
 const set = new AnabolicSet([1, 2, 3])
 set.add(3)
 set.add(4)
-set.getValues() // [1, 2, 3, 4]
+set.values() // [1, 2, 3, 4]
 ```
 ### Serializer
 
 ```javascript
 const set = new AnabolicSet([], (obj) => obj.id)
 set.addAll({ id: 1 }, { id: 2 }, { id: 2 })
-set.getValues() // [{ id: 1 }, { id: 2 }]
+set.values() // [{ id: 1 }, { id: 2 }]
 ```
 **Note**: when adding objects, a serializer is required
 
@@ -36,7 +36,7 @@ set.getValues() // [{ id: 1 }, { id: 2 }]
 const set1 = new AnabolicSet([1, 2, 3, 4, 5])
 const set2 = new AnabolicSet([1, 2, 6])
 
-set1.union(set2).getValues() // [1, 2, 3, 4, 5, 6]
+set1.union(set2).values() // [1, 2, 3, 4, 5, 6]
 set1.intersect(set2) // [1, 2]
 set1.complement(set2) // [3, 4, 5]
 set1.isSubsetOf(set2) // false
@@ -46,16 +46,16 @@ set1.isSubsetOf(set2) // false
 
 ## Methods
 
-- [all default `Set` methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set#instance_methods) (except `values()`, replaced with `getValues()`)
+- [all default `Set` methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set#instance_methods)
 #### - `constructor(values, serializer, options)`
 Set the initial values in set, serializer & options
 
 ```javascript
 const set = new AnabolicSet([1, 2, 3])
-set.getValues() // [1, 2, 3]
+set.values() // [1, 2, 3]
 
 const set2 = new AnabolicSet([{ id: 1 }, { id: 2 }, { id: 2 }], (obj) => obj.id)
-set2.getValues() // [{ id: 1 }, { id: 2 }]
+set2.values() // [{ id: 1 }, { id: 2 }]
 ```
 
 #### - `addAll(...values)`
@@ -64,13 +64,6 @@ Adds multiple rest parameters
 ```javascript
 set.addAll(1, 2, 3)
 set.addAll(...[1, 2, 3])
-```
-
-#### - `getValues()` - `Array`
-Returns an array of values in AnabolicSet
-
-```javascript
-set.getValues() // [1, 2, 3]
 ```
 
 #### - `setValues(values)`
