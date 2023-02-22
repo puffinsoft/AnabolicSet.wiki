@@ -83,8 +83,7 @@ set.addAll({ id: 1 }, { id: 2 }, { id: 2 }) // [{ id: 1 }, { id: 2 }]
 ```
 
 #### - `union(set)`
-Returns `AnabolicSet`
-Gets the [union](https://en.wikipedia.org/wiki/Union_(set_theory)) of two sets
+Returns `AnabolicSet` -gets the [union](https://en.wikipedia.org/wiki/Union_(set_theory)) of two sets
 
 ```javascript
 const set = new AnabolicSet([1, 2, 3])
