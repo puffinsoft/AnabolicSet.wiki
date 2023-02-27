@@ -3,7 +3,7 @@
 **npm**:
 ```javascript
 $ npm i anabolicset
-import { AnabolicSet } from 'anabolicset/src/anabolicset'
+import AnabolicSet from 'anabolicset'
 ```
 
 **cdn**:
